@@ -7,20 +7,20 @@ Fortune Cookia is an original, independent, Scratch-inspired block-coding editor
 ## Run locally
 
 ```bash
-python3 -m http.server 4173
+npm start
 ```
 
 Open `http://localhost:4173`.
 
 ## Features
 
-- Motion, Looks, Events, and Control block palettes
-- Click-to-add and drag-and-drop scripts
-- Animated stage with a drawable Cookie sprite
+- Motion, Looks, Events, and Control blocks
 - Run, stop, clear, zoom, and local save controls
-- Account verification gate for project/studio sharing
-- MIT licensed
+- Splash screen and native notifications on Android
+- Settings for notifications and reduced motion
+- Local texture packs
+- Update and mod list UI
+- Account verification gate for sharing
+- Android APK packaging through Capacitor
 
-## Desktop
-
-The `electron/` directory contains a planned Electron wrapper. Community mods can use the JavaScript API documented in `MODDING.md`.
+See [ANDROID.md](ANDROID.md), [TEXTURE_PACKS.md](TEXTURE_PACKS.md), and [MODDING.md](MODDING.md).

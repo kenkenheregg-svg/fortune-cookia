@@ -1,0 +1,6 @@
+{
+  "appId": "com.fortunecookia.app",
+  "appName": "Fortune Cookia",
+  "webDir": ".",
+  "server": { "androidScheme": "https" }
+}
