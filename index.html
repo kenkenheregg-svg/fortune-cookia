@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7ff" />
+    <title>Fortune Cookia</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button class="brand" id="brand" aria-label="Fortune Cookia home">
+        <span class="brand-mark">FC</span>
+        <span>Fortune Cookia</span>
+      </button>
+      <nav class="project-bar">
+        <span class="project-name" id="projectName">My first project</span>
+        <button class="icon-button" id="saveButton" title="Save project">Save</button>
+      </nav>
+      <div class="actions">
+        <button class="button ghost" id="verifyButton">Verify account</button>
+        <button class="button primary" id="shareButton">Share</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="palette">
+        <div class="category-tabs" id="categoryTabs" role="tablist"></div>
+        <div class="block-list" id="blockPalette"></div>
+      </aside>
+
+      <section class="stage-column">
+        <div class="stage-toolbar">
+          <div class="stage-controls">
+            <button class="round green" id="runButton" title="Run">▶</button>
+            <button class="round red" id="stopButton" title="Stop">■</button>
+          </div>
+          <div class="zoom-controls">
+            <button id="zoomOut">−</button>
+            <span id="zoomLabel">100%</span>
+            <button id="zoomIn">＋</button>
+          </div>
+        </div>
+        <div class="stage-wrap">
+          <canvas id="stage" width="480" height="360"></canvas>
+          <div class="stage-empty" id="stageEmpty">Add a block to begin</div>
+        </div>
+        <div class="sprite-strip">
+          <button class="sprite-card active" id="spriteCard">
+            <canvas class="sprite-preview" width="72" height="72"></canvas>
+            <span>Cookie</span>
+          </button>
+          <button class="add-sprite" id="addSprite" title="Add sprite">＋</button>
+        </div>
+      </section>
+
+      <section class="editor">
+        <div class="editor-header">
+          <span id="selectedCategory">Motion</span>
+          <button class="small-button" id="clearButton">Clear</button>
+        </div>
+        <div class="script-canvas" id="scriptCanvas">
+          <div class="script-empty" id="scriptEmpty">
+            <strong>Drop blocks here</strong>
+            <span>Choose a block from the palette</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="shareDialog">
+      <form method="dialog">
+        <h2>Share project</h2>
+        <p id="shareMessage">Account verification is required before projects or studios can be shared.</p>
+        <button class="button primary" value="cancel">Close</button>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
