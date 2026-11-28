@@ -2,13 +2,16 @@
   "name": "fortune-cookia",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "An original, independent block-coding app",
   "scripts": {
-    "start": "python3 -m http.server 4173",
+    "start": "vite --host 0.0.0.0",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
     "android:add": "npx cap add android",
-    "android:sync": "npx cap sync android",
+    "android:sync": "npm run build && npx cap sync android",
     "android:open": "npx cap open android",
-    "android:build": "npx cap sync android && cd android && ./gradlew assembleDebug"
+    "android:build": "npm run android:sync && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
@@ -18,6 +21,7 @@
     "@capacitor/splash-screen": "^7.0.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.4.3"
+    "@capacitor/cli": "^7.4.3",
+    "vite": "^6.3.5"
   }
 }

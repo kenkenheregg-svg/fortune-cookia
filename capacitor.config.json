@@ -1,6 +1,13 @@
 {
   "appId": "com.fortunecookia.app",
   "appName": "Fortune Cookia",
-  "webDir": ".",
+  "webDir": "dist",
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#f4f6fb",
+      "showSpinner": false
+    }
+  },
   "server": { "androidScheme": "https" }
 }

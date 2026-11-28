@@ -1,19 +1,5 @@
 # Texture packs
 
-Texture packs are optional visual overrides loaded locally. Only the built-in pack is distributed with the app.
+The app currently includes three tiny built-in canvas color themes: Cookie classic, Mint chips, and Berry dusk. They are selected in **Settings** and stored locally. No remote pack download is performed, keeping the APK small and avoiding untrusted asset downloads.
 
-- Use small PNG or SVG files.
-- Keep total pack size below 20 MB.
-- Do not ship third-party copyrighted assets without permission.
-- Avoid animated packs for lower-end devices.
-
-## JSON manifest
-
-```json
-{
-  "name": "Classic",
-  "id": "classic",
-  "version": "1",
-  "assets": {}
-}
-```
+Future user-installed packs should be size-limited, validated, and treated as data only (never executable code). Avoid animated textures on lower-end devices.

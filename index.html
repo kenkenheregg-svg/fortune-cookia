@@ -5,77 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f7ff" />
     <title>Fortune Cookia</title>
-    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="splash" id="splash" aria-label="Loading Fortune Cookia">
+      <div class="splash-mark">FC</div><strong>Fortune Cookia</strong><span>Make something delightful</span>
+    </div>
     <header class="topbar">
-      <button class="brand" id="brand" aria-label="Fortune Cookia home">
-        <span class="brand-mark">FC</span>
-        <span>Fortune Cookia</span>
-      </button>
-      <nav class="project-bar">
-        <span class="project-name" id="projectName">My first project</span>
-        <button class="icon-button" id="saveButton" title="Save project">Save</button>
-      </nav>
-      <div class="actions">
-        <button class="button ghost" id="verifyButton">Verify account</button>
-        <button class="button primary" id="shareButton">Share</button>
-      </div>
+      <div class="brand"><span class="brand-mark">FC</span><span>Fortune Cookia</span></div>
+      <nav class="project-bar"><span class="project-name" id="projectName">My first project</span><button class="icon-button" id="saveButton">Save</button></nav>
+      <div class="actions"><button class="button ghost" id="settingsButton">Settings</button><button class="button ghost" id="verifyButton">Verify account</button><button class="button primary" id="shareButton">Share</button></div>
     </header>
-
     <main class="workspace">
-      <aside class="palette">
-        <div class="category-tabs" id="categoryTabs" role="tablist"></div>
-        <div class="block-list" id="blockPalette"></div>
-      </aside>
-
+      <aside class="palette"><div class="category-tabs" id="categoryTabs" role="tablist"></div><div class="block-list" id="blockPalette"></div></aside>
       <section class="stage-column">
-        <div class="stage-toolbar">
-          <div class="stage-controls">
-            <button class="round green" id="runButton" title="Run">▶</button>
-            <button class="round red" id="stopButton" title="Stop">■</button>
-          </div>
-          <div class="zoom-controls">
-            <button id="zoomOut">−</button>
-            <span id="zoomLabel">100%</span>
-            <button id="zoomIn">＋</button>
-          </div>
-        </div>
-        <div class="stage-wrap">
-          <canvas id="stage" width="480" height="360"></canvas>
-          <div class="stage-empty" id="stageEmpty">Add a block to begin</div>
-        </div>
-        <div class="sprite-strip">
-          <button class="sprite-card active" id="spriteCard">
-            <canvas class="sprite-preview" width="72" height="72"></canvas>
-            <span>Cookie</span>
-          </button>
-          <button class="add-sprite" id="addSprite" title="Add sprite">＋</button>
-        </div>
+        <div class="stage-toolbar"><div class="stage-controls"><button class="round green" id="runButton" title="Run">▶</button><button class="round red" id="stopButton" title="Stop">■</button></div><div class="zoom-controls"><button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">＋</button></div></div>
+        <div class="stage-wrap"><canvas id="stage" width="480" height="360"></canvas><div class="stage-empty" id="stageEmpty">Add a block to begin</div></div>
+        <div class="sprite-strip"><button class="sprite-card active"><canvas class="sprite-preview" width="72" height="72"></canvas><span>Cookie</span></button><button class="add-sprite" id="addSprite" title="Add sprite">＋</button></div>
       </section>
-
-      <section class="editor">
-        <div class="editor-header">
-          <span id="selectedCategory">Motion</span>
-          <button class="small-button" id="clearButton">Clear</button>
-        </div>
-        <div class="script-canvas" id="scriptCanvas">
-          <div class="script-empty" id="scriptEmpty">
-            <strong>Drop blocks here</strong>
-            <span>Choose a block from the palette</span>
-          </div>
-        </div>
-      </section>
+      <section class="editor"><div class="editor-header"><span id="selectedCategory">Motion</span><button class="small-button" id="clearButton">Clear</button></div><div class="script-canvas" id="scriptCanvas"><div class="script-empty" id="scriptEmpty"><strong>Drop blocks here</strong><span>Choose a block from the palette</span></div></div></section>
     </main>
 
-    <dialog id="shareDialog">
-      <form method="dialog">
-        <h2>Share project</h2>
-        <p id="shareMessage">Account verification is required before projects or studios can be shared.</p>
-        <button class="button primary" value="cancel">Close</button>
+    <dialog id="settingsDialog" class="panel-dialog">
+      <form method="dialog"><div class="dialog-head"><div><span class="eyebrow">PREFERENCES</span><h2>Settings</h2></div><button class="close-button" value="cancel" aria-label="Close settings">×</button></div>
+        <label class="setting-row"><span><strong>Notifications</strong><small>Allow local app notifications</small></span><input id="notificationsSetting" type="checkbox"></label>
+        <label class="setting-row"><span><strong>Reduced motion</strong><small>Reduce interface animations</small></span><input id="motionSetting" type="checkbox"></label>
+        <label class="setting-row"><span><strong>Texture pack</strong><small>Choose a lightweight stage style</small></span><select id="textureSetting"><option value="classic">Cookie classic</option><option value="mint">Mint chips</option><option value="berry">Berry dusk</option></select></label>
+        <div class="dialog-actions"><button class="button primary" value="cancel">Done</button></div>
       </form>
     </dialog>
-
-    <script src="app.js"></script>
+    <dialog id="shareDialog" class="panel-dialog"><form method="dialog"><div class="dialog-head"><div><span class="eyebrow">PROJECT</span><h2>Share project</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div><p id="shareMessage">Verify your Cookia account before sharing projects or studios.</p><button class="button primary" value="cancel">Close</button></form></dialog>
+    <dialog id="updatesDialog" class="panel-dialog"><form method="dialog"><div class="dialog-head"><div><span class="eyebrow">APP</span><h2>Updates &amp; mods</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div><section class="info-section"><h3>Updates</h3><p id="updateStatus">Version 1.0.0 · update service not configured.</p><button class="button secondary" id="checkUpdates" type="button">Check for updates</button></section><section class="info-section"><h3>Installed mods</h3><ul id="modList" class="mod-list"></ul><p class="muted">Only built-in, locally bundled mods are listed. Remote mod installation is not enabled.</p></section><button class="button primary" value="cancel">Done</button></form></dialog>
+    <footer class="app-footer"><span>Independent creative studio</span><button id="updatesButton">Updates &amp; mods</button></footer>
+    <script type="module" src="main.js"></script>
   </body>
 </html>

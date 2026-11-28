@@ -1,26 +1,25 @@
 # Android APK
 
-Fortune Cookia uses Capacitor to package the web editor as an Android app.
+The app is built as a local web bundle and packaged with Capacitor.
 
 ## Requirements
 
 - Node.js 20+
-- Android Studio
-- Java 21
+- Android Studio with Android SDK
+- Java 21 (or the version required by the generated Gradle project)
 
-## Build
+## Build a debug APK
 
 ```bash
 npm install
 npm run android:add
-npm run android:sync
-npm run android:open
+npm run android:build
 ```
 
-In Android Studio, select **Build > Build Bundle(s)/APK(s) > Build APK(s)**.
+Open `android/app/build/outputs/apk/debug/app-debug.apk` on a device with sideloading enabled. To make a release APK, configure signing in Android Studio; do not distribute an unsigned debug build as a release.
 
-The debug APK will be written under:
+The first `android:add` creates the native Android project. Native notifications require the OS permission and are requested only after the user enables them in Settings. Splash screen is native on Android and has a web fallback.
 
-```text
-android/app/build/outputs/apk/debug/app-debug.apk
-```
+## Notes
+
+The update checker and mod catalog are informational placeholders until an update service and curated mod distribution are configured. The current build does not download or execute remote mods.
